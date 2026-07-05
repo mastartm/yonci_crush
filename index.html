@@ -8,6 +8,8 @@
     />
     <title>Yonci Crush</title>
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap");
+
       * {
         margin: 0;
         padding: 0;
@@ -18,70 +20,108 @@
       }
 
       body {
-        background: #1a1a2e;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: 100vh;
-        font-family: sans-serif;
-        gap: 15px;
         padding: 10px;
+        font-family: "Fredoka", sans-serif;
         overflow-x: hidden;
       }
 
       h1 {
         color: #fff;
-        font-size: clamp(20px, 6vw, 28px);
+        font-family: "Righteous", cursive;
+        font-size: clamp(24px, 8vw, 48px);
         letter-spacing: 2px;
-        margin-top: 10px;
+        text-shadow:
+          0 4px 15px rgba(0, 0, 0, 0.3),
+          0 0 20px rgba(255, 215, 0, 0.5);
+        margin-bottom: 10px;
       }
 
-      .scoreboard {
+      .header-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 15px;
+        padding: 12px 24px;
+        margin-bottom: 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .score-item {
         display: flex;
-        gap: 20px;
-        color: #fff;
-        font-size: clamp(14px, 4vw, 16px);
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
       }
 
-      .scoreboard span {
-        color: #f39c12;
-        font-weight: 700;
-        font-size: clamp(16px, 5vw, 20px);
+      .score-label {
+        font-size: 12px;
+        color: #fff;
+        opacity: 0.9;
+        font-weight: 600;
+      }
+
+      .score-value {
+        font-family: "Righteous", cursive;
+        color: #ffd700;
+        font-size: 32px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .game-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        flex: 1;
+        justify-content: center;
       }
 
       .grid {
         display: grid;
         grid-template-columns: repeat(8, 1fr);
         grid-template-rows: repeat(8, 1fr);
-        gap: 3px;
-        background: #0d0d1a;
+        gap: 4px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.3) 0%,
+          rgba(0, 0, 0, 0.5) 100%
+        );
         padding: 8px;
-        border-radius: 12px;
-        border: 2px solid #2a2a4a;
+        border-radius: 16px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
         aspect-ratio: 1;
-        max-width: 90vw;
-        max-height: 90vw;
-        width: 100%;
-        height: auto;
+        width: min(95vw, 95vh);
+        max-width: 500px;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
       .cell {
         width: 100%;
         aspect-ratio: 1;
-        border-radius: 8px;
-        background: #2a2a4a;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: clamp(24px, 8vw, 36px);
+        font-size: clamp(20px, 6vw, 40px);
         cursor: grab;
-        transition:
-          transform 0.15s ease,
-          opacity 0.15s ease;
+        transition: all 0.15s ease;
         user-select: none;
         -webkit-user-select: none;
         touch-action: none;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
       .cell:active {
@@ -90,20 +130,23 @@
 
       .cell:hover {
         transform: scale(1.08);
+        box-shadow:
+          0 6px 16px rgba(255, 215, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
       .cell.selected {
         transform: scale(1.12);
-        box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
-        background: #3a3a6a;
+        background: linear-gradient(135deg, #2a2a5e 0%, #3a3a7e 100%);
+        box-shadow:
+          0 0 20px rgba(255, 215, 0, 0.6),
+          0 8px 20px rgba(255, 215, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 215, 0, 0.8);
       }
 
       .cell.exploding {
-        animation: explode 0.3s ease forwards;
-      }
-
-      .cell.falling {
-        animation: fall 0.2s ease forwards;
+        animation: explode 0.4s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
       }
 
       @keyframes explode {
@@ -113,7 +156,7 @@
         }
         50% {
           transform: scale(1.4);
-          opacity: 0.5;
+          opacity: 0.6;
         }
         100% {
           transform: scale(0);
@@ -121,89 +164,101 @@
         }
       }
 
-      @keyframes fall {
-        0% {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-        100% {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-
       .message {
         height: 28px;
-        font-size: clamp(12px, 3vw, 15px);
-        color: #f39c12;
-        letter-spacing: 1px;
-        font-weight: 600;
+        font-size: 14px;
+        color: #ffd700;
+        letter-spacing: 0.5px;
+        font-weight: 700;
         text-align: center;
-        min-width: 200px;
+        min-width: 180px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
       }
 
       .btn-new {
-        padding: clamp(8px, 2vw, 12px) clamp(20px, 5vw, 28px);
-        background: #4a90d9;
+        padding: 10px 32px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
         color: #fff;
         border: none;
-        border-radius: 8px;
-        font-size: clamp(13px, 3vw, 15px);
+        border-radius: 50px;
+        font-size: 15px;
         cursor: pointer;
-        font-weight: 600;
-        transition: background 0.2s;
+        font-weight: 700;
+        font-family: "Fredoka", sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         margin-bottom: 10px;
       }
 
       .btn-new:hover {
-        background: #357abd;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(245, 87, 108, 0.6);
       }
 
       .btn-new:active {
-        transform: scale(0.95);
+        transform: translateY(-1px);
       }
 
       /* Tablet ve daha büyük ekranlar */
       @media (min-width: 768px) {
         body {
-          gap: 20px;
           padding: 20px;
         }
 
         h1 {
-          margin-top: 20px;
+          margin-bottom: 20px;
+        }
+
+        .header-card {
+          padding: 20px 40px;
+          margin-bottom: 20px;
+        }
+
+        .score-value {
+          font-size: 40px;
         }
 
         .grid {
-          gap: 4px;
+          width: 100%;
           max-width: 600px;
-          max-height: 600px;
+          gap: 6px;
+          padding: 12px;
+        }
+
+        .cell {
+          font-size: 36px;
+          border-radius: 12px;
+        }
+
+        .game-container {
+          gap: 20px;
         }
       }
 
-      /* Çok küçük ekranlar */
-      @media (max-width: 480px) {
-        h1 {
-          letter-spacing: 1px;
-        }
-
-        .scoreboard {
-          gap: 15px;
-        }
-
-        .message {
-          min-width: 150px;
-          height: 25px;
+      @media (prefers-reduced-motion: reduce) {
+        .cell.exploding {
+          animation: none;
+          opacity: 0;
         }
       }
     </style>
   </head>
   <body>
-    <h1>YONCİ CRUSH</h1>
-    <div class="scoreboard">Skor: <span id="score">0</span></div>
-    <div class="message" id="message"></div>
-    <div class="grid" id="grid"></div>
-    <button class="btn-new" onclick="newGame()">🔄 Yeni Oyun</button>
+    <h1>🍬 YONCİ CRUSH</h1>
+
+    <div class="header-card">
+      <div class="score-item">
+        <div class="score-label">SKOR</div>
+        <div class="score-value" id="score">0</div>
+      </div>
+    </div>
+
+    <div class="game-container">
+      <div class="message" id="message"></div>
+      <div class="grid" id="grid"></div>
+      <button class="btn-new" onclick="newGame()">🎮 Yeni Oyun</button>
+    </div>
 
     <script>
       const SIZE = 8;
@@ -217,11 +272,10 @@
       let selected = null;
       let isAnimating = false;
 
-      // Touch/Swipe değişkenleri
       let touchStartX = 0;
       let touchStartY = 0;
       let touchStartCell = null;
-      const SWIPE_THRESHOLD = 30; // minimum swipe mesafesi (px)
+      const SWIPE_THRESHOLD = 30;
 
       function randomIcon() {
         return ICONS[Math.floor(Math.random() * ICONS.length)];
@@ -258,7 +312,6 @@
             }
             cell.addEventListener("click", () => handleClick(r, c));
 
-            // Touch olayları
             cell.addEventListener("touchstart", (e) =>
               handleTouchStart(e, r, c),
             );
@@ -269,7 +322,6 @@
             );
             cell.addEventListener("touchend", (e) => handleTouchEnd(e), false);
 
-            // Mouse drag olayları (desktop için)
             cell.draggable = true;
             cell.addEventListener("dragstart", (e) => {
               if (isAnimating) return;
@@ -322,7 +374,6 @@
         }
       }
 
-      // Touch başlangıcı
       function handleTouchStart(e, r, c) {
         if (isAnimating) return;
         const touch = e.touches[0];
@@ -333,13 +384,11 @@
         renderGrid();
       }
 
-      // Touch hareketi
       function handleTouchMove(e) {
-        if (e.touches.length > 1) return; // Çok dokunuş engelle
-        e.preventDefault(); // Varsayılan scroll'u engelle
+        if (e.touches.length > 1) return;
+        e.preventDefault();
       }
 
-      // Touch sonu (swipe algıla)
       function handleTouchEnd(e) {
         if (!touchStartCell || isAnimating) return;
 
@@ -353,7 +402,6 @@
         const absDeltaX = Math.abs(deltaX);
         const absDeltaY = Math.abs(deltaY);
 
-        // Swiping kontrolü - yatay veya dikey
         if (
           (absDeltaX > SWIPE_THRESHOLD || absDeltaY > SWIPE_THRESHOLD) &&
           absDeltaX !== absDeltaY
@@ -361,28 +409,20 @@
           let targetR = touchStartCell.r;
           let targetC = touchStartCell.c;
 
-          // Hangi yöne kaydırıldı?
           if (absDeltaX > absDeltaY) {
-            // Yatay swipe
             if (deltaX > 0) {
-              // Sağa
               targetC = touchStartCell.c + 1;
             } else {
-              // Sola
               targetC = touchStartCell.c - 1;
             }
           } else {
-            // Dikey swipe
             if (deltaY > 0) {
-              // Aşağı
               targetR = touchStartCell.r + 1;
             } else {
-              // Yukarı
               targetR = touchStartCell.r - 1;
             }
           }
 
-          // Sınırlar içinde mi?
           if (
             targetR >= 0 &&
             targetR < SIZE &&
@@ -469,9 +509,9 @@
           score += matches.length * 10;
           scoreEl.textContent = score;
 
-          if (matches.length >= 5) messageEl.textContent = "🔥 Süper!";
-          else if (matches.length >= 4) messageEl.textContent = "⚡ Harika!";
-          else messageEl.textContent = "";
+          if (matches.length >= 5) messageEl.textContent = "🔥 SÜPER!";
+          else if (matches.length >= 4) messageEl.textContent = "⚡ HARIKA!";
+          else messageEl.textContent = "✨ Güzel!";
 
           matches.forEach(({ r, c }) => {
             const idx = r * SIZE + c;
@@ -479,7 +519,7 @@
             if (cell) cell.classList.add("exploding");
           });
 
-          await sleep(300);
+          await sleep(400);
 
           matches.forEach(({ r, c }) => (board[r][c] = null));
           renderGrid();
