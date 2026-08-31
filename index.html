@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Yonci Crush</title>
+    <title>Yonci Crush Pro - Ultimate Mobile Fix</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap");
 
@@ -19,68 +19,96 @@
         user-select: none;
       }
 
+      html,
       body {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        min-height: 100vh;
+        width: 100%;
+        height: 100%;
+        overflow: hidden; /* Sayfa kaydırmasını kökten engeller */
+        touch-action: none;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e1b4b 50%,
+          #311042 100%
+        );
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 10px;
         font-family: "Fredoka", sans-serif;
-        overflow-x: hidden;
       }
 
       h1 {
-        color: #fff;
+        color: #f59e0b;
         font-family: "Righteous", cursive;
-        font-size: clamp(24px, 8vw, 48px);
+        font-size: clamp(20px, 5vw, 32px);
         letter-spacing: 2px;
-        text-shadow:
-          0 4px 15px rgba(0, 0, 0, 0.3),
-          0 0 20px rgba(255, 215, 0, 0.5);
-        margin-bottom: 10px;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        margin-bottom: 6px;
       }
 
       .header-card {
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(10px);
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        border-radius: 15px;
-        padding: 12px 24px;
-        margin-bottom: 10px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(12px);
+        border: 2px solid rgba(245, 158, 11, 0.4);
+        border-radius: 20px;
+        padding: 10px 24px;
+        margin-bottom: 8px;
+        width: min(92vw, 440px);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       }
 
       .score-item {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 3px;
       }
 
       .score-label {
-        font-size: 12px;
-        color: #fff;
-        opacity: 0.9;
-        font-weight: 600;
+        font-size: 11px;
+        color: #cbd5e1;
+        font-weight: 700;
+        letter-spacing: 1px;
       }
 
       .score-value {
         font-family: "Righteous", cursive;
         color: #ffd700;
-        font-size: 32px;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        font-size: 22px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      }
+
+      .level-tag {
+        background: #8b5cf6;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
       }
 
       .game-container {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
         width: 100%;
-        flex: 1;
-        justify-content: center;
+        max-width: 440px;
+      }
+
+      .message {
+        height: 22px;
+        font-size: 14px;
+        color: #38bdf8;
+        font-weight: 700;
+        text-align: center;
       }
 
       .grid {
@@ -88,104 +116,85 @@
         grid-template-columns: repeat(8, 1fr);
         grid-template-rows: repeat(8, 1fr);
         gap: 4px;
-        background: linear-gradient(
-          135deg,
-          rgba(0, 0, 0, 0.3) 0%,
-          rgba(0, 0, 0, 0.5) 100%
-        );
+        background: rgba(15, 23, 42, 0.7);
         padding: 8px;
-        border-radius: 16px;
-        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.15);
         aspect-ratio: 1;
-        width: min(95vw, 95vh);
-        max-width: 500px;
-        box-shadow:
-          0 20px 60px rgba(0, 0, 0, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        width: min(92vw, 440px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        touch-action: none;
       }
 
       .cell {
         width: 100%;
-        aspect-ratio: 1;
+        height: 100%;
         border-radius: 10px;
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        background: rgba(255, 255, 255, 0.08);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: clamp(20px, 6vw, 40px);
-        cursor: grab;
-        transition: all 0.15s ease;
-        user-select: none;
-        -webkit-user-select: none;
+        font-size: clamp(20px, 6vw, 28px);
+        cursor: pointer;
+        transition:
+          transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+          background-color 0.3s ease,
+          opacity 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.08);
         touch-action: none;
-        border: 2px solid rgba(255, 255, 255, 0.1);
-        box-shadow:
-          0 4px 12px rgba(0, 0, 0, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        position: relative;
-      }
-
-      .cell:active {
-        cursor: grabbing;
-      }
-
-      .cell:hover {
-        transform: scale(1.08);
-        box-shadow:
-          0 6px 16px rgba(255, 215, 0, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
       .cell.selected {
-        transform: scale(1.12);
-        background: linear-gradient(135deg, #2a2a5e 0%, #3a3a7e 100%);
-        box-shadow:
-          0 0 20px rgba(255, 215, 0, 0.6),
-          0 8px 20px rgba(255, 215, 0, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 215, 0, 0.8);
+        transform: scale(1.15);
+        background: rgba(250, 204, 21, 0.4);
+        border-color: #facc15;
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+        z-index: 2;
       }
 
-      .cell.powerup {
-        cursor: pointer !important;
-        animation: glow 0.6s infinite alternate;
+      .cell.powerup-striped-h,
+      .cell.powerup-striped-v {
+        animation: pulseGlow 1s infinite alternate;
+        background: radial-gradient(
+          circle,
+          rgba(56, 189, 248, 0.4) 0%,
+          rgba(0, 0, 0, 0) 70%
+        );
       }
 
-      @keyframes glow {
+      .cell.powerup-wrapped {
+        animation: pulseGlow 0.8s infinite alternate;
+        background: radial-gradient(
+          circle,
+          rgba(244, 63, 94, 0.5) 0%,
+          rgba(0, 0, 0, 0) 70%
+        );
+      }
+
+      .cell.powerup-colorbomb {
+        animation: colorRotate 2s linear infinite;
+      }
+
+      @keyframes pulseGlow {
         from {
-          box-shadow:
-            0 0 10px rgba(255, 215, 0, 0.4),
-            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+          transform: scale(0.95);
         }
         to {
-          box-shadow:
-            0 0 20px rgba(255, 215, 0, 0.8),
-            0 0 30px rgba(255, 215, 0, 0.5),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+          transform: scale(1.08);
+        }
+      }
+
+      @keyframes colorRotate {
+        0% {
+          filter: hue-rotate(0deg);
+        }
+        100% {
+          filter: hue-rotate(360deg);
         }
       }
 
       .cell.exploding {
-        animation: explode 0.4s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
-      }
-
-      .cell.burst {
-        animation: burst 0.5s ease forwards;
-      }
-
-      @keyframes burst {
-        0% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.6);
-          opacity: 0.7;
-        }
-        100% {
-          transform: scale(0.5);
-          opacity: 0;
-        }
+        animation: explode 0.35s ease-out forwards;
       }
 
       @keyframes explode {
@@ -194,8 +203,8 @@
           opacity: 1;
         }
         50% {
-          transform: scale(1.4);
-          opacity: 0.6;
+          transform: scale(1.2);
+          opacity: 0.8;
         }
         100% {
           transform: scale(0);
@@ -203,127 +212,146 @@
         }
       }
 
-      .message {
-        height: 28px;
-        font-size: 14px;
-        color: #ffd700;
-        letter-spacing: 0.5px;
-        font-weight: 700;
-        text-align: center;
-        min-width: 180px;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-      }
-
       .btn-new {
-        padding: 10px 32px;
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 8px 24px;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
         color: #fff;
         border: none;
         border-radius: 50px;
-        font-size: 15px;
+        font-size: 14px;
         cursor: pointer;
         font-weight: 700;
         font-family: "Fredoka", sans-serif;
-        transition: all 0.3s ease;
-        box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        margin-bottom: 10px;
-      }
-
-      .btn-new:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(245, 87, 108, 0.6);
-      }
-
-      .btn-new:active {
-        transform: translateY(-1px);
-      }
-
-      @media (min-width: 768px) {
-        body {
-          padding: 20px;
-        }
-
-        h1 {
-          margin-bottom: 20px;
-        }
-
-        .header-card {
-          padding: 20px 40px;
-          margin-bottom: 20px;
-        }
-
-        .score-value {
-          font-size: 40px;
-        }
-
-        .grid {
-          width: 100%;
-          max-width: 600px;
-          gap: 6px;
-          padding: 12px;
-        }
-
-        .cell {
-          font-size: 36px;
-          border-radius: 12px;
-        }
-
-        .game-container {
-          gap: 20px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .cell.exploding,
-        .cell.burst,
-        .cell.powerup {
-          animation: none;
-          opacity: 0;
-        }
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
       }
     </style>
   </head>
   <body>
-    <h1>🍬 YONCİ CRUSH</h1>
+    <h1>🍬 YONCİ CRUSH PRO</h1>
 
     <div class="header-card">
       <div class="score-item">
-        <div class="score-label">SKOR</div>
-        <div class="score-value" id="score">0</div>
+        <div class="score-label">SEVİYE</div>
+        <div class="level-tag" id="level-tag">SEVİYE 1</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">SKOR / HEDEF</div>
+        <div class="score-value" id="score-info">0 / 500</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">HAMLE</div>
+        <div class="score-value" id="moves">20</div>
       </div>
     </div>
 
     <div class="game-container">
       <div class="message" id="message"></div>
       <div class="grid" id="grid"></div>
-      <button class="btn-new" onclick="newGame()">🎮 Yeni Oyun</button>
+      <button class="btn-new" onclick="restartGame()">🔄 Oyunu Sıfırla</button>
     </div>
 
     <script>
+      const AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      function playSound(type, combo = 1) {
+        if (AudioCtx.state === "suspended") AudioCtx.resume();
+        const osc = AudioCtx.createOscillator();
+        const gain = AudioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(AudioCtx.destination);
+        const now = AudioCtx.currentTime;
+
+        if (type === "match") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(250 + combo * 60, now);
+          osc.frequency.exponentialRampToValueAtTime(
+            450 + combo * 60,
+            now + 0.12,
+          );
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.linearRampToValueAtTime(90, now + 0.2);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === "powerup") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(800, now + 0.35);
+          gain.gain.setValueAtTime(0.3, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        }
+      }
+
+      const LEVELS = [
+        { targetScore: 500, moves: 20 },
+        { targetScore: 1200, moves: 18 },
+        { targetScore: 2200, moves: 16 },
+        { targetScore: 3500, moves: 15 },
+        { targetScore: 5000, moves: 14 },
+      ];
+
       const SIZE = 8;
       const ICONS = ["🍒", "☘️", "🍋", "💎", "🍑"];
-      const POWERUP_TYPES = {
-        bomb: "💣", // 4 şeker match
-        sun: "☀️", // 5+ şeker match
+      const POWERUPS = {
+        STRIPED_H: "↔️",
+        STRIPED_V: "↕️",
+        WRAPPED: "💥",
+        COLOR_BOMB: "🔮",
       };
 
       const grid = document.getElementById("grid");
-      const scoreEl = document.getElementById("score");
+      const scoreInfoEl = document.getElementById("score-info");
+      const movesEl = document.getElementById("moves");
       const messageEl = document.getElementById("message");
+      const levelTagEl = document.getElementById("level-tag");
 
-      let board = [];
+      let currentLevel = 0;
       let score = 0;
+      let moves = 0;
+      let targetScore = 0;
+      let board = [];
       let selected = null;
       let isAnimating = false;
 
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let touchStartCell = null;
-      const SWIPE_THRESHOLD = 30;
+      let dragStartCell = null;
+      let startX = 0,
+        startY = 0;
 
       function randomIcon() {
         return ICONS[Math.floor(Math.random() * ICONS.length)];
+      }
+
+      function isSpecial(val) {
+        return Object.values(POWERUPS).includes(val);
+      }
+
+      function initLevel(lvl) {
+        currentLevel = lvl;
+        const levelData = LEVELS[Math.min(lvl, LEVELS.length - 1)];
+        targetScore =
+          levelData.targetScore +
+          (lvl >= LEVELS.length ? (lvl - LEVELS.length + 1) * 2000 : 0);
+        moves = levelData.moves;
+
+        levelTagEl.textContent = `SEVİYE ${lvl + 1}`;
+        movesEl.textContent = moves;
+        updateScoreDisplay();
+
+        generateBoard();
+        renderGrid();
+      }
+
+      function updateScoreDisplay() {
+        scoreInfoEl.textContent = `${score} / ${targetScore}`;
       }
 
       function generateBoard() {
@@ -331,20 +359,13 @@
           board = Array.from({ length: SIZE }, () =>
             Array.from({ length: SIZE }, () => randomIcon()),
           );
-        } while (findMatches().length > 0);
+        } while (findMatches().matches.length > 0);
       }
 
-      function newGame() {
+      function restartGame() {
         score = 0;
-        scoreEl.textContent = 0;
         messageEl.textContent = "";
-        selected = null;
-        generateBoard();
-        renderGrid();
-      }
-
-      function isPowerUp(icon) {
-        return Object.values(POWERUP_TYPES).includes(icon);
+        initLevel(0);
       }
 
       function renderGrid() {
@@ -353,380 +374,377 @@
           for (let c = 0; c < SIZE; c++) {
             const cell = document.createElement("div");
             cell.classList.add("cell");
-            cell.textContent = board[r][c];
-            cell.dataset.r = r;
-            cell.dataset.c = c;
+            const val = board[r][c];
+            cell.textContent = val || "";
 
-            if (isPowerUp(board[r][c])) {
-              cell.classList.add("powerup");
-              cell.addEventListener("click", () => activatePowerUp(r, c));
-            }
+            if (val === POWERUPS.STRIPED_H)
+              cell.classList.add("powerup-striped-h");
+            if (val === POWERUPS.STRIPED_V)
+              cell.classList.add("powerup-striped-v");
+            if (val === POWERUPS.WRAPPED) cell.classList.add("powerup-wrapped");
+            if (val === POWERUPS.COLOR_BOMB)
+              cell.classList.add("powerup-colorbomb");
 
             if (selected && selected.r === r && selected.c === c) {
               cell.classList.add("selected");
             }
 
-            if (!isPowerUp(board[r][c])) {
-              cell.addEventListener("click", () => handleClick(r, c));
-
-              cell.addEventListener("touchstart", (e) =>
-                handleTouchStart(e, r, c),
-              );
-              cell.addEventListener(
-                "touchmove",
-                (e) => handleTouchMove(e),
-                false,
-              );
-              cell.addEventListener(
-                "touchend",
-                (e) => handleTouchEnd(e),
-                false,
-              );
-
-              cell.draggable = true;
-              cell.addEventListener("dragstart", (e) => {
-                if (isAnimating) return;
-                selected = { r, c };
-                e.dataTransfer.effectAllowed = "move";
-                cell.style.opacity = "0.5";
-              });
-              cell.addEventListener("dragend", () => {
-                cell.style.opacity = "1";
-              });
-              cell.addEventListener("dragover", (e) => {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = "move";
-              });
-              cell.addEventListener("drop", (e) => {
-                e.preventDefault();
-                if (!selected || isAnimating) return;
-                if (selected.r === r && selected.c === c) return;
-                const dr = Math.abs(r - selected.r);
-                const dc = Math.abs(c - selected.c);
-                if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
-                  swapAndCheck(selected.r, selected.c, r, c);
-                }
-                selected = null;
-              });
-            }
+            // Mobilde hem Dokun-Değiştir hem Pointer Drag desteği
+            cell.addEventListener("pointerdown", (e) =>
+              handlePointerDown(e, r, c),
+            );
 
             grid.appendChild(cell);
           }
         }
       }
 
-      function handleClick(r, c) {
-        if (isAnimating) return;
+      function handlePointerDown(e, r, c) {
+        if (isAnimating || moves <= 0) return;
 
-        if (!selected) {
-          selected = { r, c };
-          renderGrid();
-          return;
+        // Eğe zaten bir şeker seçiliyse ve komşusuna dokunulmuşsa direkt değiştir!
+        if (selected) {
+          const isAdjacent =
+            Math.abs(selected.r - r) + Math.abs(selected.c - c) === 1;
+          if (isAdjacent) {
+            const r1 = selected.r,
+              c1 = selected.c;
+            selected = null;
+            swapAndCheck(r1, c1, r, c);
+            return;
+          }
         }
 
-        const dr = Math.abs(r - selected.r);
-        const dc = Math.abs(c - selected.c);
-
-        if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
-          swapAndCheck(selected.r, selected.c, r, c);
-          selected = null;
-        } else {
-          selected = { r, c };
-          renderGrid();
-        }
-      }
-
-      function handleTouchStart(e, r, c) {
-        if (isAnimating) return;
-        const touch = e.touches[0];
-        touchStartX = touch.clientX;
-        touchStartY = touch.clientY;
-        touchStartCell = { r, c };
+        // Yeni Seçim Yap veya Sürüklemeyi Başlat
         selected = { r, c };
+        dragStartCell = { r, c };
+        startX = e.clientX;
+        startY = e.clientY;
+
         renderGrid();
-      }
 
-      function handleTouchMove(e) {
-        if (e.touches.length > 1) return;
-        e.preventDefault();
-      }
+        // Pointer capture ile cihaz dokunmayı kilitler (scroll engellenir)
+        e.target.setPointerCapture(e.pointerId);
 
-      function handleTouchEnd(e) {
-        if (!touchStartCell || isAnimating) return;
+        const onPointerMove = (moveEvt) => {
+          if (!dragStartCell || isAnimating) return;
 
-        const touch = e.changedTouches[0];
-        const touchEndX = touch.clientX;
-        const touchEndY = touch.clientY;
+          const dx = moveEvt.clientX - startX;
+          const dy = moveEvt.clientY - startY;
 
-        const deltaX = touchEndX - touchStartX;
-        const deltaY = touchEndY - touchStartY;
+          if (Math.abs(dx) > 15 || Math.abs(dy) > 15) {
+            let tr = dragStartCell.r;
+            let tc = dragStartCell.c;
 
-        const absDeltaX = Math.abs(deltaX);
-        const absDeltaY = Math.abs(deltaY);
-
-        if (
-          (absDeltaX > SWIPE_THRESHOLD || absDeltaY > SWIPE_THRESHOLD) &&
-          absDeltaX !== absDeltaY
-        ) {
-          let targetR = touchStartCell.r;
-          let targetC = touchStartCell.c;
-
-          if (absDeltaX > absDeltaY) {
-            if (deltaX > 0) {
-              targetC = touchStartCell.c + 1;
+            if (Math.abs(dx) > Math.abs(dy)) {
+              tc += dx > 0 ? 1 : -1;
             } else {
-              targetC = touchStartCell.c - 1;
+              tr += dy > 0 ? 1 : -1;
             }
-          } else {
-            if (deltaY > 0) {
-              targetR = touchStartCell.r + 1;
-            } else {
-              targetR = touchStartCell.r - 1;
+
+            if (tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE) {
+              const r1 = dragStartCell.r;
+              const c1 = dragStartCell.c;
+              cleanup();
+              swapAndCheck(r1, c1, tr, tc);
             }
           }
+        };
 
-          if (
-            targetR >= 0 &&
-            targetR < SIZE &&
-            targetC >= 0 &&
-            targetC < SIZE
-          ) {
-            swapAndCheck(touchStartCell.r, touchStartCell.c, targetR, targetC);
-          }
-        }
+        const cleanup = () => {
+          dragStartCell = null;
+          try {
+            e.target.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", cleanup);
+          window.removeEventListener("pointercancel", cleanup);
+        };
 
-        selected = null;
-        touchStartCell = null;
+        window.addEventListener("pointermove", onPointerMove);
+        window.addEventListener("pointerup", cleanup);
+        window.addEventListener("pointercancel", cleanup);
       }
 
       async function swapAndCheck(r1, c1, r2, c2) {
         isAnimating = true;
 
-        const tmp = board[r1][c1];
-        board[r1][c1] = board[r2][c2];
-        board[r2][c2] = tmp;
+        const val1 = board[r1][c1];
+        const val2 = board[r2][c2];
+
+        board[r1][c1] = val2;
+        board[r2][c2] = val1;
+        selected = null;
         renderGrid();
 
-        const matches = findMatches();
-        if (matches.length === 0) {
-          await sleep(200);
-          const tmp2 = board[r1][c1];
-          board[r1][c1] = board[r2][c2];
-          board[r2][c2] = tmp2;
+        await sleep(350);
+
+        if (val1 === POWERUPS.COLOR_BOMB || val2 === POWERUPS.COLOR_BOMB) {
+          moves--;
+          movesEl.textContent = moves;
+          await processColorBomb(r1, c1, r2, c2);
+          checkGameStatus();
+          isAnimating = false;
+          return;
+        }
+
+        if (isSpecial(val1) || isSpecial(val2)) {
+          moves--;
+          movesEl.textContent = moves;
+          await triggerSpecialSwap(r1, c1, r2, c2, val1, val2);
+          checkGameStatus();
+          isAnimating = false;
+          return;
+        }
+
+        const matchData = findMatches();
+
+        if (matchData.matches.length === 0) {
+          playSound("wrong");
+          messageEl.textContent = "⚠️ Eşleşme Yok!";
+          await sleep(300);
+          board[r1][c1] = val1;
+          board[r2][c2] = val2;
           renderGrid();
-          messageEl.textContent = "⚠️ Geçersiz hamle!";
-          setTimeout(() => (messageEl.textContent = ""), 1500);
+          setTimeout(() => (messageEl.textContent = ""), 1000);
         } else {
-          await processMatches();
+          moves--;
+          movesEl.textContent = moves;
+          await processChainMatches(matchData, { r: r2, c: c2 });
         }
 
+        checkGameStatus();
         isAnimating = false;
       }
 
-      async function activatePowerUp(r, c) {
-        if (isAnimating) return;
-        isAnimating = true;
+      async function triggerSpecialSwap(r1, c1, r2, c2, val1, val2) {
+        playSound("powerup");
+        const clearSet = new Set();
 
-        const powerUpType = board[r][c];
-
-        if (powerUpType === POWERUP_TYPES.bomb) {
-          messageEl.textContent = "💥 PATLAMA!";
-          await activateBomb(r, c);
-        } else if (powerUpType === POWERUP_TYPES.sun) {
-          messageEl.textContent = "☀️ PARLAK!";
-          await activateSun(r, c);
-        }
-
-        await sleep(200);
-        await processMatches();
-        isAnimating = false;
-      }
-
-      async function activateBomb(r, c) {
-        // 3x3 alanı temizle
-        const idx = r * SIZE + c;
-        const cell = grid.children[idx];
-        if (cell) cell.classList.add("burst");
-
-        await sleep(300);
-
-        for (let i = r - 1; i <= r + 1; i++) {
-          for (let j = c - 1; j <= c + 1; j++) {
-            if (i >= 0 && i < SIZE && j >= 0 && j < SIZE) {
-              board[i][j] = null;
-              const bombIdx = i * SIZE + j;
-              const bombCell = grid.children[bombIdx];
-              if (bombCell) bombCell.classList.add("exploding");
-            }
+        [
+          { r: r1, c: c1, val: val2 },
+          { r: r2, c: c2, val: val1 },
+        ].forEach((item) => {
+          if (isSpecial(item.val)) {
+            addPowerUpEffectToSet(item.r, item.c, item.val, clearSet);
           }
-        }
+        });
 
-        score += 100;
-        scoreEl.textContent = score;
-
-        await sleep(400);
-        dropDown();
-        renderGrid();
-        await sleep(200);
-        fillEmpty();
-        renderGrid();
-      }
-
-      async function activateSun(r, c) {
-        // Satır ve sütun temizle
-        const idx = r * SIZE + c;
-        const cell = grid.children[idx];
-        if (cell) cell.classList.add("burst");
-
-        await sleep(300);
-
-        // Satırı temizle
-        for (let j = 0; j < SIZE; j++) {
-          board[r][j] = null;
-          const rowIdx = r * SIZE + j;
-          const rowCell = grid.children[rowIdx];
-          if (rowCell) rowCell.classList.add("exploding");
-        }
-
-        // Sütunu temizle
-        for (let i = 0; i < SIZE; i++) {
-          board[i][c] = null;
-          const colIdx = i * SIZE + c;
-          const colCell = grid.children[colIdx];
-          if (colCell) colCell.classList.add("exploding");
-        }
-
-        score += 150;
-        scoreEl.textContent = score;
-
-        await sleep(400);
-        dropDown();
-        renderGrid();
-        await sleep(200);
-        fillEmpty();
-        renderGrid();
-      }
-
-      function findMatches() {
-        const matched = new Set();
-
-        for (let r = 0; r < SIZE; r++) {
-          for (let c = 0; c < SIZE - 2; c++) {
-            if (
-              board[r][c] &&
-              !isPowerUp(board[r][c]) &&
-              board[r][c] === board[r][c + 1] &&
-              board[r][c] === board[r][c + 2]
-            ) {
-              let k = c;
-              while (k < SIZE && board[r][k] === board[r][c]) {
-                matched.add(`${r},${k}`);
-                k++;
-              }
-            }
-          }
-        }
-
-        for (let c = 0; c < SIZE; c++) {
-          for (let r = 0; r < SIZE - 2; r++) {
-            if (
-              board[r][c] &&
-              !isPowerUp(board[r][c]) &&
-              board[r][c] === board[r + 1][c] &&
-              board[r][c] === board[r + 2][c]
-            ) {
-              let k = r;
-              while (k < SIZE && board[k][c] === board[r][c]) {
-                matched.add(`${k},${c}`);
-                k++;
-              }
-            }
-          }
-        }
-
-        return [...matched].map((key) => {
+        const matches = Array.from(clearSet).map((key) => {
           const [r, c] = key.split(",").map(Number);
           return { r, c };
         });
+
+        if (matches.length > 0) {
+          await processChainMatches(
+            { matches, comboDetails: [] },
+            { r: r2, c: c2 },
+          );
+        }
       }
 
-      async function processMatches() {
-        let matches = findMatches();
-
-        while (matches.length > 0) {
-          score += matches.length * 10;
-          scoreEl.textContent = score;
-
-          let matchCount = matches.length;
-          let createdPowerUp = null;
-
-          if (matchCount >= 5) {
-            messageEl.textContent = "🔥 SÜPER! ☀️ GÜNEŞ!";
-            createdPowerUp = POWERUP_TYPES.sun;
-          } else if (matchCount >= 4) {
-            messageEl.textContent = "⚡ HARIKA! 💣 BOMBA!";
-            createdPowerUp = POWERUP_TYPES.bomb;
-          } else {
-            messageEl.textContent = "✨ Güzel!";
-          }
-
-          matches.forEach(({ r, c }) => {
-            const idx = r * SIZE + c;
-            const cell = grid.children[idx];
-            if (cell) cell.classList.add("exploding");
-          });
-
-          await sleep(400);
-
-          // Match edilen ilk konuma power-up koy
-          if (createdPowerUp && matches.length > 0) {
-            const firstMatch = matches[0];
-            board[firstMatch.r][firstMatch.c] = createdPowerUp;
-            for (let i = 1; i < matches.length; i++) {
-              board[matches[i].r][matches[i].c] = null;
+      function addPowerUpEffectToSet(r, c, type, set) {
+        set.add(`${r},${c}`);
+        if (type === POWERUPS.STRIPED_H) {
+          for (let i = 0; i < SIZE; i++) set.add(`${r},${i}`);
+        } else if (type === POWERUPS.STRIPED_V) {
+          for (let i = 0; i < SIZE; i++) set.add(`${i},${c}`);
+        } else if (type === POWERUPS.WRAPPED) {
+          for (let i = r - 1; i <= r + 1; i++) {
+            for (let j = c - 1; j <= c + 1; j++) {
+              if (i >= 0 && i < SIZE && j >= 0 && j < SIZE)
+                set.add(`${i},${j}`);
             }
-          } else {
-            matches.forEach(({ r, c }) => (board[r][c] = null));
           }
+        }
+      }
 
-          renderGrid();
-          await sleep(100);
+      function findMatches() {
+        const matchedCells = new Set();
+        const comboDetails = [];
 
-          dropDown();
-          renderGrid();
-          await sleep(200);
+        for (let r = 0; r < SIZE; r++) {
+          let matchLen = 1;
+          for (let c = 0; c < SIZE; c++) {
+            const curr = board[r][c];
+            const next = c < SIZE - 1 ? board[r][c + 1] : null;
 
-          fillEmpty();
-          renderGrid();
-          await sleep(200);
-
-          matches = findMatches();
+            if (curr && next && curr === next && !isSpecial(curr)) {
+              matchLen++;
+            } else {
+              if (matchLen >= 3) {
+                const group = [];
+                for (let k = 0; k < matchLen; k++) {
+                  matchedCells.add(`${r},${c - k}`);
+                  group.push({ r, c: c - k });
+                }
+                comboDetails.push({ type: "H", len: matchLen, group });
+              }
+              matchLen = 1;
+            }
+          }
         }
 
-        messageEl.textContent = "";
-      }
-
-      function dropDown() {
         for (let c = 0; c < SIZE; c++) {
-          let empty = SIZE - 1;
-          for (let r = SIZE - 1; r >= 0; r--) {
-            if (board[r][c] !== null) {
-              board[empty][c] = board[r][c];
-              if (empty !== r) board[r][c] = null;
-              empty--;
+          let matchLen = 1;
+          for (let r = 0; r < SIZE; r++) {
+            const curr = board[r][c];
+            const next = r < SIZE - 1 ? board[r + 1][c] : null;
+
+            if (curr && next && curr === next && !isSpecial(curr)) {
+              matchLen++;
+            } else {
+              if (matchLen >= 3) {
+                const group = [];
+                for (let k = 0; k < matchLen; k++) {
+                  matchedCells.add(`${r - k},${c}`);
+                  group.push({ r: r - k, c });
+                }
+                comboDetails.push({ type: "V", len: matchLen, group });
+              }
+              matchLen = 1;
             }
           }
-          for (let r = empty; r >= 0; r--) {
-            board[r][c] = null;
-          }
         }
+
+        const matches = [...matchedCells].map((key) => {
+          const [r, c] = key.split(",").map(Number);
+          return { r, c };
+        });
+
+        return { matches, comboDetails };
       }
 
-      function fillEmpty() {
+      async function processColorBomb(r1, c1, r2, c2) {
+        playSound("powerup");
+        const colorBombPos =
+          board[r1][c1] === POWERUPS.COLOR_BOMB
+            ? { r: r1, c: c1 }
+            : { r: r2, c: c2 };
+        const targetColor =
+          board[r1][c1] === POWERUPS.COLOR_BOMB ? board[r2][c2] : board[r1][c1];
+
+        board[colorBombPos.r][colorBombPos.c] = null;
+
         for (let r = 0; r < SIZE; r++) {
           for (let c = 0; c < SIZE; c++) {
-            if (board[r][c] === null) board[r][c] = randomIcon();
+            if (board[r][c] === targetColor) {
+              board[r][c] = null;
+              score += 20;
+            }
           }
+        }
+
+        messageEl.textContent = "🔮 RENK BOMBASI PATLADI!";
+        updateScoreDisplay();
+        renderGrid();
+        await sleep(350);
+        await dropAndFill();
+      }
+
+      async function processChainMatches(initialMatchData, targetPos = null) {
+        let comboCounter = 1;
+        let matchData = initialMatchData;
+
+        while (matchData.matches.length > 0) {
+          playSound("match", comboCounter);
+
+          let bonusScore = matchData.matches.length * 10 * comboCounter;
+          score += bonusScore;
+          updateScoreDisplay();
+
+          if (comboCounter > 1) {
+            messageEl.textContent = `🔥 ${comboCounter}x KOMBO! (+${bonusScore})`;
+          }
+
+          let createdPowerUp = null;
+          let powerUpPos = targetPos || matchData.matches[0];
+
+          for (const combo of matchData.comboDetails) {
+            if (combo.len >= 5) {
+              createdPowerUp = POWERUPS.COLOR_BOMB;
+              messageEl.textContent = "🔮 RENK BOMBASI OLUŞTU!";
+            } else if (combo.len === 4) {
+              createdPowerUp =
+                combo.type === "H" ? POWERUPS.STRIPED_V : POWERUPS.STRIPED_H;
+              messageEl.textContent = "⚡ ÇİZGİLİ ŞEKER OLUŞTU!";
+            }
+          }
+
+          if (!createdPowerUp && matchData.comboDetails.length >= 2) {
+            createdPowerUp = POWERUPS.WRAPPED;
+            messageEl.textContent = "💥 PAKET BOMBASI OLUŞTU!";
+          }
+
+          const extraClearSet = new Set();
+          matchData.matches.forEach(({ r, c }) => {
+            const val = board[r][c];
+            if (isSpecial(val)) {
+              addPowerUpEffectToSet(r, c, val, extraClearSet);
+            }
+
+            const idx = r * SIZE + c;
+            const el = grid.children[idx];
+            if (el) el.classList.add("exploding");
+          });
+
+          extraClearSet.forEach((key) => {
+            const [r, c] = key.split(",").map(Number);
+            if (!matchData.matches.some((m) => m.r === r && m.c === c)) {
+              matchData.matches.push({ r, c });
+            }
+          });
+
+          await sleep(350);
+
+          matchData.matches.forEach(({ r, c }) => (board[r][c] = null));
+
+          if (createdPowerUp) {
+            board[powerUpPos.r][powerUpPos.c] = createdPowerUp;
+            playSound("powerup");
+          }
+
+          renderGrid();
+          await sleep(200);
+
+          await dropAndFill();
+
+          comboCounter++;
+          targetPos = null;
+          matchData = findMatches();
+        }
+
+        setTimeout(() => (messageEl.textContent = ""), 1500);
+      }
+
+      async function dropAndFill() {
+        for (let c = 0; c < SIZE; c++) {
+          let emptyR = SIZE - 1;
+          for (let r = SIZE - 1; r >= 0; r--) {
+            if (board[r][c] !== null) {
+              board[emptyR][c] = board[r][c];
+              if (emptyR !== r) board[r][c] = null;
+              emptyR--;
+            }
+          }
+          for (let r = emptyR; r >= 0; r--) {
+            board[r][c] = randomIcon();
+          }
+        }
+        renderGrid();
+        await sleep(250);
+      }
+
+      function checkGameStatus() {
+        if (score >= targetScore) {
+          playSound("powerup");
+          messageEl.textContent = "🎉 TEBRİKLER! SEVİYE TAMAMLANDI!";
+          setTimeout(() => {
+            initLevel(currentLevel + 1);
+          }, 1500);
+        } else if (moves <= 0) {
+          playSound("wrong");
+          messageEl.textContent = "☠️ HAMLE BİTTİ! YENİDEN DENEYİN.";
         }
       }
 
@@ -734,7 +752,7 @@
         return new Promise((resolve) => setTimeout(resolve, ms));
       }
 
-      newGame();
+      restartGame();
     </script>
   </body>
 </html>
