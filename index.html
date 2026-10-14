@@ -6,7 +6,16 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Yonci Crush Pro - Ultimate Mobile Fix</title>
+    <meta name="theme-color" content="#1e1b4b" />
+    <meta
+      name="description"
+      content="Yonci Crush Pro: eşleştir, patlat, seviye atla. Tarayıcıda ve mobilde oynanan üç'lü eşleştirme oyunu."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍬</text></svg>"
+    />
+    <title>Yonci Crush Pro</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap");
 
@@ -17,90 +26,126 @@
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      :root {
+        --gold: #f59e0b;
+        --board: min(92vw, 440px, calc(100dvh - 300px));
       }
 
       html,
       body {
         width: 100%;
         height: 100%;
-        overflow: hidden; /* Sayfa kaydırmasını kökten engeller */
+        overflow: hidden;
         touch-action: none;
       }
 
       body {
-        background: linear-gradient(
-          135deg,
-          #0f172a 0%,
-          #1e1b4b 50%,
-          #311042 100%
-        );
+        background:
+          radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.35), transparent 45%),
+          radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.18), transparent 45%),
+          linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 10px;
         font-family: "Fredoka", sans-serif;
+        color: #e2e8f0;
       }
 
       h1 {
-        color: #f59e0b;
+        color: var(--gold);
         font-family: "Righteous", cursive;
-        font-size: clamp(20px, 5vw, 32px);
+        font-size: clamp(20px, 5vw, 30px);
         letter-spacing: 2px;
         text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
         margin-bottom: 6px;
       }
 
-      .header-card {
+      .hud {
         background: rgba(15, 23, 42, 0.85);
         backdrop-filter: blur(12px);
         border: 2px solid rgba(245, 158, 11, 0.4);
         border-radius: 20px;
-        padding: 10px 24px;
+        padding: 8px 18px 10px;
         margin-bottom: 8px;
         width: min(92vw, 440px);
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       }
 
-      .score-item {
+      .hud-row {
         display: flex;
-        flex-direction: column;
+        justify-content: space-around;
         align-items: center;
       }
 
-      .score-label {
-        font-size: 11px;
-        color: #cbd5e1;
+      .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 70px;
+      }
+
+      .stat-label {
+        font-size: 10px;
+        color: #94a3b8;
         font-weight: 700;
         letter-spacing: 1px;
       }
 
-      .score-value {
+      .stat-value {
         font-family: "Righteous", cursive;
         color: #ffd700;
-        font-size: 22px;
+        font-size: 21px;
         text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        transition: transform 0.15s;
+      }
+
+      .stat-value.bump {
+        transform: scale(1.25);
+      }
+
+      .stat-value.low {
+        color: #f87171;
       }
 
       .level-tag {
         background: #8b5cf6;
         color: #fff;
-        padding: 4px 12px;
+        padding: 3px 12px;
         border-radius: 12px;
         font-size: 13px;
         font-weight: 700;
+        margin-top: 2px;
       }
 
-      .game-container {
+      .progress {
+        margin-top: 8px;
+        height: 12px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #f59e0b, #facc15);
+        transition: width 0.35s ease;
+      }
+
+      .progress-text {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        max-width: 440px;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #94a3b8;
+        margin-top: 3px;
+        font-weight: 600;
       }
 
       .message {
@@ -109,9 +154,16 @@
         color: #38bdf8;
         font-weight: 700;
         text-align: center;
+        margin-bottom: 6px;
+      }
+
+      .board-wrap {
+        position: relative;
+        width: max(260px, var(--board));
       }
 
       .grid {
+        position: relative;
         display: grid;
         grid-template-columns: repeat(8, 1fr);
         grid-template-rows: repeat(8, 1fr);
@@ -121,638 +173,1064 @@
         border-radius: 18px;
         border: 2px solid rgba(255, 255, 255, 0.15);
         aspect-ratio: 1;
-        width: min(92vw, 440px);
+        width: 100%;
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        touch-action: none;
+        container-type: inline-size;
+      }
+
+      .board-wrap.shake .grid {
+        animation: shake 0.3s;
+      }
+
+      @keyframes shake {
+        20%, 60% { transform: translateX(-5px); }
+        40%, 80% { transform: translateX(5px); }
       }
 
       .cell {
+        --rgb: 255, 255, 255;
         width: 100%;
         height: 100%;
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.08);
+        background: radial-gradient(
+          circle at 30% 25%,
+          rgba(var(--rgb), 0.38),
+          rgba(var(--rgb), 0.08) 75%
+        );
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: clamp(20px, 6vw, 28px);
         cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.1);
         transition:
-          transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-          background-color 0.3s ease,
-          opacity 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        touch-action: none;
+          transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+          box-shadow 0.2s;
+      }
+
+      .ico {
+        font-size: clamp(18px, 7cqw, 34px);
+        line-height: 1;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
       }
 
       .cell.selected {
-        transform: scale(1.15);
-        background: rgba(250, 204, 21, 0.4);
+        transform: scale(1.14);
         border-color: #facc15;
-        box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.8);
         z-index: 2;
       }
 
-      .cell.powerup-striped-h,
-      .cell.powerup-striped-v {
-        animation: pulseGlow 1s infinite alternate;
-        background: radial-gradient(
-          circle,
-          rgba(56, 189, 248, 0.4) 0%,
-          rgba(0, 0, 0, 0) 70%
-        );
+      .cell.drop {
+        animation: dropIn 0.38s cubic-bezier(0.3, 1.25, 0.5, 1) both;
       }
 
-      .cell.powerup-wrapped {
-        animation: pulseGlow 0.8s infinite alternate;
-        background: radial-gradient(
-          circle,
-          rgba(244, 63, 94, 0.5) 0%,
-          rgba(0, 0, 0, 0) 70%
-        );
-      }
-
-      .cell.powerup-colorbomb {
-        animation: colorRotate 2s linear infinite;
-      }
-
-      @keyframes pulseGlow {
+      @keyframes dropIn {
         from {
-          transform: scale(0.95);
+          transform: translateY(calc(var(--drop) * -112%));
+          opacity: 0.5;
         }
         to {
-          transform: scale(1.08);
+          transform: none;
+          opacity: 1;
         }
       }
 
-      @keyframes colorRotate {
-        0% {
-          filter: hue-rotate(0deg);
-        }
-        100% {
-          filter: hue-rotate(360deg);
-        }
+      .cell.sp-h,
+      .cell.sp-v {
+        --rgb: 56, 189, 248;
+        border-color: rgba(56, 189, 248, 0.7);
+        box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.5);
+      }
+
+      .cell.sp-w {
+        --rgb: 244, 63, 94;
+        border-color: rgba(244, 63, 94, 0.7);
+        box-shadow: inset 0 0 10px rgba(244, 63, 94, 0.5);
+      }
+
+      .cell.sp-c {
+        --rgb: 192, 132, 252;
+        border-color: rgba(192, 132, 252, 0.8);
+        box-shadow: inset 0 0 12px rgba(192, 132, 252, 0.6);
+      }
+
+      .cell.sp-h .ico,
+      .cell.sp-v .ico {
+        animation: pulse 1s infinite alternate;
+      }
+
+      .cell.sp-w .ico {
+        animation: pulse 0.7s infinite alternate;
+      }
+
+      .cell.sp-c .ico {
+        animation: hue 2s linear infinite;
+      }
+
+      .cell.hint .ico {
+        animation: hint 0.7s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        from { transform: scale(0.92); }
+        to { transform: scale(1.12); }
+      }
+
+      @keyframes hue {
+        to { filter: hue-rotate(360deg) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
+      }
+
+      @keyframes hint {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-4px) scale(1.2); }
       }
 
       .cell.exploding {
-        animation: explode 0.35s ease-out forwards;
+        animation: explode 0.3s ease-out forwards;
+        z-index: 1;
       }
 
       @keyframes explode {
-        0% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.2);
-          opacity: 0.8;
-        }
-        100% {
-          transform: scale(0);
+        0% { transform: scale(1); opacity: 1; }
+        45% { transform: scale(1.25) rotate(8deg); opacity: 0.9; filter: brightness(1.8); }
+        100% { transform: scale(0); opacity: 0; }
+      }
+
+      .fx {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        border-radius: 18px;
+        z-index: 5;
+      }
+
+      .pop {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font-family: "Righteous", cursive;
+        font-size: 17px;
+        color: #fff;
+        text-shadow: 0 0 6px #f59e0b, 0 2px 4px rgba(0, 0, 0, 0.7);
+        animation: popUp 0.8s ease-out forwards;
+      }
+
+      @keyframes popUp {
+        to {
+          transform: translate(-50%, -260%);
           opacity: 0;
         }
       }
 
-      .btn-new {
-        padding: 8px 24px;
+      .overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        background: rgba(15, 23, 42, 0.78);
+        backdrop-filter: blur(6px);
+        border-radius: 18px;
+      }
+
+      .overlay.show {
+        display: flex;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+      }
+
+      .card {
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .card h2 {
+        font-family: "Righteous", cursive;
+        color: var(--gold);
+        font-size: clamp(22px, 7vw, 30px);
+        margin-bottom: 6px;
+      }
+
+      .card p {
+        font-size: 14px;
+        color: #cbd5e1;
+        margin-bottom: 10px;
+        line-height: 1.4;
+      }
+
+      .stars {
+        font-size: 38px;
+        letter-spacing: 6px;
+        margin-bottom: 8px;
+      }
+
+      .stars .off {
+        filter: grayscale(1) opacity(0.35);
+      }
+
+      .legend {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 10px;
+        text-align: left;
+        font-size: 12px;
+        color: #cbd5e1;
+        margin-bottom: 14px;
+      }
+
+      .btn {
+        padding: 9px 26px;
         background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
         color: #fff;
         border: none;
         border-radius: 50px;
-        font-size: 14px;
+        font-size: 15px;
         cursor: pointer;
         font-weight: 700;
         font-family: "Fredoka", sans-serif;
         box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        transition: transform 0.1s;
+      }
+
+      .btn:active {
+        transform: scale(0.95);
+      }
+
+      .btn.ghost {
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: none;
+        padding: 7px 16px;
+        font-size: 13px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        justify-content: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
   <body>
     <h1>🍬 YONCİ CRUSH PRO</h1>
 
-    <div class="header-card">
-      <div class="score-item">
-        <div class="score-label">SEVİYE</div>
-        <div class="level-tag" id="level-tag">SEVİYE 1</div>
+    <div class="hud">
+      <div class="hud-row">
+        <div class="stat">
+          <div class="stat-label">SEVİYE</div>
+          <div class="level-tag" id="level-tag">1</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">SKOR</div>
+          <div class="stat-value" id="score">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">REKOR</div>
+          <div class="stat-value" id="best">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">HAMLE</div>
+          <div class="stat-value" id="moves">20</div>
+        </div>
       </div>
-      <div class="score-item">
-        <div class="score-label">SKOR / HEDEF</div>
-        <div class="score-value" id="score-info">0 / 500</div>
-      </div>
-      <div class="score-item">
-        <div class="score-label">HAMLE</div>
-        <div class="score-value" id="moves">20</div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-text">
+        <span>Seviye hedefi</span><span id="progress-text">0 / 500</span>
       </div>
     </div>
 
-    <div class="game-container">
-      <div class="message" id="message"></div>
+    <div class="message" id="message"></div>
+
+    <div class="board-wrap" id="board-wrap">
       <div class="grid" id="grid"></div>
-      <button class="btn-new" onclick="restartGame()">🔄 Oyunu Sıfırla</button>
+      <div class="fx" id="fx"></div>
+      <div class="overlay" id="overlay"><div class="card" id="card"></div></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn ghost" id="btn-hint">💡 İpucu</button>
+      <button class="btn ghost" id="btn-sound">🔊 Ses</button>
+      <button class="btn ghost" id="btn-restart">🔄 Baştan</button>
     </div>
 
     <script>
-      const AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      "use strict";
 
-      function playSound(type, combo = 1) {
-        if (AudioCtx.state === "suspended") AudioCtx.resume();
-        const osc = AudioCtx.createOscillator();
-        const gain = AudioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(AudioCtx.destination);
-        const now = AudioCtx.currentTime;
+      /* ---------- Ses ---------- */
+      let audioCtx = null;
+      let soundOn = true;
 
-        if (type === "match") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(250 + combo * 60, now);
-          osc.frequency.exponentialRampToValueAtTime(
-            450 + combo * 60,
-            now + 0.12,
-          );
-          gain.gain.setValueAtTime(0.25, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
-          osc.start(now);
-          osc.stop(now + 0.12);
-        } else if (type === "wrong") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(150, now);
-          osc.frequency.linearRampToValueAtTime(90, now + 0.2);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-          osc.start(now);
-          osc.stop(now + 0.2);
-        } else if (type === "powerup") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(300, now);
-          osc.frequency.exponentialRampToValueAtTime(800, now + 0.35);
-          gain.gain.setValueAtTime(0.3, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.35);
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        } catch (err) {
+          audioCtx = null;
         }
       }
 
-      const LEVELS = [
-        { targetScore: 500, moves: 20 },
-        { targetScore: 1200, moves: 18 },
-        { targetScore: 2200, moves: 16 },
-        { targetScore: 3500, moves: 15 },
-        { targetScore: 5000, moves: 14 },
-      ];
+      function tone(type, f0, f1, dur, vol, delay = 0) {
+        if (!soundOn || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const t = audioCtx.currentTime + delay;
+        osc.type = type;
+        osc.frequency.setValueAtTime(f0, t);
+        osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + dur);
+        osc.start(t);
+        osc.stop(t + dur);
+      }
 
+      function playSound(type, combo = 1) {
+        if (type === "match") {
+          tone("sine", 250 + combo * 60, 450 + combo * 60, 0.12, 0.22);
+        } else if (type === "wrong") {
+          tone("sawtooth", 150, 90, 0.2, 0.15);
+        } else if (type === "powerup") {
+          tone("triangle", 300, 800, 0.35, 0.25);
+        } else if (type === "win") {
+          [523, 659, 784, 1047].forEach((f, i) =>
+            tone("triangle", f, f * 1.01, 0.22, 0.22, i * 0.12),
+          );
+        } else if (type === "lose") {
+          [330, 262, 196].forEach((f, i) =>
+            tone("sawtooth", f, f * 0.98, 0.28, 0.14, i * 0.16),
+          );
+        }
+      }
+
+      function buzz(ms) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch (err) {}
+      }
+
+      /* ---------- Sabitler ---------- */
       const SIZE = 8;
-      const ICONS = ["🍒", "☘️", "🍋", "💎", "🍑"];
-      const POWERUPS = {
-        STRIPED_H: "↔️",
-        STRIPED_V: "↕️",
-        WRAPPED: "💥",
-        COLOR_BOMB: "🔮",
+      const CANDIES = [
+        { e: "🍒", rgb: "239,68,68" },
+        { e: "☘️", rgb: "34,197,94" },
+        { e: "🍋", rgb: "250,204,21" },
+        { e: "💎", rgb: "56,189,248" },
+        { e: "🍑", rgb: "251,146,60" },
+        { e: "🍇", rgb: "168,85,247" },
+      ];
+      const RGB_OF = Object.fromEntries(CANDIES.map((c) => [c.e, c.rgb]));
+      const SP = {
+        H: "↔️",
+        V: "↕️",
+        W: "💥",
+        C: "🔮",
       };
+      const SP_CLASS = { [SP.H]: "sp-h", [SP.V]: "sp-v", [SP.W]: "sp-w", [SP.C]: "sp-c" };
+      const SPECIALS = new Set(Object.values(SP));
+      const DRAG_THRESHOLD = 18;
+      const HINT_DELAY = 6000;
+      const STORE_KEY = "yonciCrushBest";
 
-      const grid = document.getElementById("grid");
-      const scoreInfoEl = document.getElementById("score-info");
-      const movesEl = document.getElementById("moves");
-      const messageEl = document.getElementById("message");
-      const levelTagEl = document.getElementById("level-tag");
+      function levelConfig(l) {
+        return {
+          target: 500 + l * 250,
+          moves: Math.max(14, 22 - l),
+          types: l >= 3 ? 6 : 5,
+        };
+      }
 
-      let currentLevel = 0;
+      /* ---------- DOM ---------- */
+      const $ = (id) => document.getElementById(id);
+      const gridEl = $("grid");
+      const wrapEl = $("board-wrap");
+      const fxEl = $("fx");
+      const overlayEl = $("overlay");
+      const cardEl = $("card");
+      const messageEl = $("message");
+      const scoreEl = $("score");
+      const bestEl = $("best");
+      const movesEl = $("moves");
+      const levelTagEl = $("level-tag");
+      const fillEl = $("progress-fill");
+      const progTextEl = $("progress-text");
+
+      /* ---------- Durum ---------- */
+      let phase = "start"; // start | play | won | lost
+      let busy = false;
+      let level = 0;
+      let cfg = levelConfig(0);
       let score = 0;
+      let levelScore = 0;
       let moves = 0;
-      let targetScore = 0;
+      let best = 0;
       let board = [];
       let selected = null;
-      let isAnimating = false;
+      let drag = null;
+      let dropMap = new Map();
+      let hintTimer = null;
+      let msgTimer = null;
 
-      let dragStartCell = null;
-      let startX = 0,
-        startY = 0;
+      try {
+        best = parseInt(localStorage.getItem(STORE_KEY), 10) || 0;
+      } catch (err) {}
+
+      /* ---------- Yardımcılar ---------- */
+      const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+      const key = (r, c) => r * SIZE + c;
+      const rowOf = (k) => Math.floor(k / SIZE);
+      const colOf = (k) => k % SIZE;
+      const inBounds = (r, c) => r >= 0 && r < SIZE && c >= 0 && c < SIZE;
+      const isSpecial = (v) => SPECIALS.has(v);
+      const isNormal = (v) => v !== null && !SPECIALS.has(v);
 
       function randomIcon() {
-        return ICONS[Math.floor(Math.random() * ICONS.length)];
+        return CANDIES[Math.floor(Math.random() * cfg.types)].e;
       }
 
-      function isSpecial(val) {
-        return Object.values(POWERUPS).includes(val);
+      function setMsg(text, ms = 1500) {
+        messageEl.textContent = text;
+        clearTimeout(msgTimer);
+        if (ms) msgTimer = setTimeout(() => (messageEl.textContent = ""), ms);
       }
 
-      function initLevel(lvl) {
-        currentLevel = lvl;
-        const levelData = LEVELS[Math.min(lvl, LEVELS.length - 1)];
-        targetScore =
-          levelData.targetScore +
-          (lvl >= LEVELS.length ? (lvl - LEVELS.length + 1) * 2000 : 0);
-        moves = levelData.moves;
+      function bump(el) {
+        el.classList.add("bump");
+        setTimeout(() => el.classList.remove("bump"), 150);
+      }
 
-        levelTagEl.textContent = `SEVİYE ${lvl + 1}`;
+      function updateHud() {
+        scoreEl.textContent = score;
+        bestEl.textContent = best;
         movesEl.textContent = moves;
-        updateScoreDisplay();
-
-        generateBoard();
-        renderGrid();
+        movesEl.classList.toggle("low", moves <= 5);
+        levelTagEl.textContent = level + 1;
+        const pct = Math.min(100, (levelScore / cfg.target) * 100);
+        fillEl.style.width = pct + "%";
+        progTextEl.textContent = `${levelScore} / ${cfg.target}`;
       }
 
-      function updateScoreDisplay() {
-        scoreInfoEl.textContent = `${score} / ${targetScore}`;
+      function gain(points) {
+        levelScore += points;
+        score += points;
+        if (score > best) {
+          best = score;
+          try {
+            localStorage.setItem(STORE_KEY, String(best));
+          } catch (err) {}
+        }
+        updateHud();
+        bump(scoreEl);
       }
 
+      /* ---------- Tahta oluşturma ---------- */
       function generateBoard() {
         do {
           board = Array.from({ length: SIZE }, () =>
-            Array.from({ length: SIZE }, () => randomIcon()),
+            Array.from({ length: SIZE }, randomIcon),
           );
-        } while (findMatches().matches.length > 0);
-      }
-
-      function restartGame() {
-        score = 0;
-        messageEl.textContent = "";
-        initLevel(0);
+        } while (findMatches().cells.size > 0 || !findHint());
       }
 
       function renderGrid() {
-        grid.innerHTML = "";
+        gridEl.innerHTML = "";
+        const frag = document.createDocumentFragment();
         for (let r = 0; r < SIZE; r++) {
           for (let c = 0; c < SIZE; c++) {
-            const cell = document.createElement("div");
-            cell.classList.add("cell");
             const val = board[r][c];
-            cell.textContent = val || "";
-
-            if (val === POWERUPS.STRIPED_H)
-              cell.classList.add("powerup-striped-h");
-            if (val === POWERUPS.STRIPED_V)
-              cell.classList.add("powerup-striped-v");
-            if (val === POWERUPS.WRAPPED) cell.classList.add("powerup-wrapped");
-            if (val === POWERUPS.COLOR_BOMB)
-              cell.classList.add("powerup-colorbomb");
-
+            const cell = document.createElement("div");
+            cell.className = "cell";
+            cell.dataset.r = r;
+            cell.dataset.c = c;
+            if (val) {
+              const ico = document.createElement("span");
+              ico.className = "ico";
+              ico.textContent = val;
+              cell.appendChild(ico);
+              if (isSpecial(val)) cell.classList.add(SP_CLASS[val]);
+              else cell.style.setProperty("--rgb", RGB_OF[val]);
+            }
+            const dist = dropMap.get(key(r, c));
+            if (dist) {
+              cell.classList.add("drop");
+              cell.style.setProperty("--drop", dist);
+            }
             if (selected && selected.r === r && selected.c === c) {
               cell.classList.add("selected");
             }
-
-            // Mobilde hem Dokun-Değiştir hem Pointer Drag desteği
-            cell.addEventListener("pointerdown", (e) =>
-              handlePointerDown(e, r, c),
-            );
-
-            grid.appendChild(cell);
+            frag.appendChild(cell);
           }
         }
+        gridEl.appendChild(frag);
+        dropMap = new Map();
       }
 
-      function handlePointerDown(e, r, c) {
-        if (isAnimating || moves <= 0) return;
-
-        // Eğe zaten bir şeker seçiliyse ve komşusuna dokunulmuşsa direkt değiştir!
-        if (selected) {
-          const isAdjacent =
-            Math.abs(selected.r - r) + Math.abs(selected.c - c) === 1;
-          if (isAdjacent) {
-            const r1 = selected.r,
-              c1 = selected.c;
-            selected = null;
-            swapAndCheck(r1, c1, r, c);
-            return;
-          }
-        }
-
-        // Yeni Seçim Yap veya Sürüklemeyi Başlat
-        selected = { r, c };
-        dragStartCell = { r, c };
-        startX = e.clientX;
-        startY = e.clientY;
-
-        renderGrid();
-
-        // Pointer capture ile cihaz dokunmayı kilitler (scroll engellenir)
-        e.target.setPointerCapture(e.pointerId);
-
-        const onPointerMove = (moveEvt) => {
-          if (!dragStartCell || isAnimating) return;
-
-          const dx = moveEvt.clientX - startX;
-          const dy = moveEvt.clientY - startY;
-
-          if (Math.abs(dx) > 15 || Math.abs(dy) > 15) {
-            let tr = dragStartCell.r;
-            let tc = dragStartCell.c;
-
-            if (Math.abs(dx) > Math.abs(dy)) {
-              tc += dx > 0 ? 1 : -1;
-            } else {
-              tr += dy > 0 ? 1 : -1;
-            }
-
-            if (tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE) {
-              const r1 = dragStartCell.r;
-              const c1 = dragStartCell.c;
-              cleanup();
-              swapAndCheck(r1, c1, tr, tc);
-            }
-          }
-        };
-
-        const cleanup = () => {
-          dragStartCell = null;
-          try {
-            e.target.releasePointerCapture(e.pointerId);
-          } catch (err) {}
-          window.removeEventListener("pointermove", onPointerMove);
-          window.removeEventListener("pointerup", cleanup);
-          window.removeEventListener("pointercancel", cleanup);
-        };
-
-        window.addEventListener("pointermove", onPointerMove);
-        window.addEventListener("pointerup", cleanup);
-        window.addEventListener("pointercancel", cleanup);
+      function cellEl(r, c) {
+        return gridEl.children[key(r, c)];
       }
 
-      async function swapAndCheck(r1, c1, r2, c2) {
-        isAnimating = true;
-
-        const val1 = board[r1][c1];
-        const val2 = board[r2][c2];
-
-        board[r1][c1] = val2;
-        board[r2][c2] = val1;
-        selected = null;
-        renderGrid();
-
-        await sleep(350);
-
-        if (val1 === POWERUPS.COLOR_BOMB || val2 === POWERUPS.COLOR_BOMB) {
-          moves--;
-          movesEl.textContent = moves;
-          await processColorBomb(r1, c1, r2, c2);
-          checkGameStatus();
-          isAnimating = false;
-          return;
-        }
-
-        if (isSpecial(val1) || isSpecial(val2)) {
-          moves--;
-          movesEl.textContent = moves;
-          await triggerSpecialSwap(r1, c1, r2, c2, val1, val2);
-          checkGameStatus();
-          isAnimating = false;
-          return;
-        }
-
-        const matchData = findMatches();
-
-        if (matchData.matches.length === 0) {
-          playSound("wrong");
-          messageEl.textContent = "⚠️ Eşleşme Yok!";
-          await sleep(300);
-          board[r1][c1] = val1;
-          board[r2][c2] = val2;
-          renderGrid();
-          setTimeout(() => (messageEl.textContent = ""), 1000);
-        } else {
-          moves--;
-          movesEl.textContent = moves;
-          await processChainMatches(matchData, { r: r2, c: c2 });
-        }
-
-        checkGameStatus();
-        isAnimating = false;
+      function setSelected(pos) {
+        if (selected) cellEl(selected.r, selected.c)?.classList.remove("selected");
+        selected = pos;
+        if (pos) cellEl(pos.r, pos.c)?.classList.add("selected");
       }
 
-      async function triggerSpecialSwap(r1, c1, r2, c2, val1, val2) {
-        playSound("powerup");
-        const clearSet = new Set();
-
-        [
-          { r: r1, c: c1, val: val2 },
-          { r: r2, c: c2, val: val1 },
-        ].forEach((item) => {
-          if (isSpecial(item.val)) {
-            addPowerUpEffectToSet(item.r, item.c, item.val, clearSet);
-          }
-        });
-
-        const matches = Array.from(clearSet).map((key) => {
-          const [r, c] = key.split(",").map(Number);
-          return { r, c };
-        });
-
-        if (matches.length > 0) {
-          await processChainMatches(
-            { matches, comboDetails: [] },
-            { r: r2, c: c2 },
-          );
-        }
+      function popup(k, text) {
+        const el = cellEl(rowOf(k), colOf(k));
+        if (!el) return;
+        const p = document.createElement("div");
+        p.className = "pop";
+        p.textContent = text;
+        p.style.left = el.offsetLeft + el.offsetWidth / 2 + "px";
+        p.style.top = el.offsetTop + el.offsetHeight / 2 + "px";
+        fxEl.appendChild(p);
+        setTimeout(() => p.remove(), 800);
       }
 
-      function addPowerUpEffectToSet(r, c, type, set) {
-        set.add(`${r},${c}`);
-        if (type === POWERUPS.STRIPED_H) {
-          for (let i = 0; i < SIZE; i++) set.add(`${r},${i}`);
-        } else if (type === POWERUPS.STRIPED_V) {
-          for (let i = 0; i < SIZE; i++) set.add(`${i},${c}`);
-        } else if (type === POWERUPS.WRAPPED) {
-          for (let i = r - 1; i <= r + 1; i++) {
-            for (let j = c - 1; j <= c + 1; j++) {
-              if (i >= 0 && i < SIZE && j >= 0 && j < SIZE)
-                set.add(`${i},${j}`);
-            }
-          }
-        }
-      }
-
+      /* ---------- Eşleşme bulma ---------- */
       function findMatches() {
-        const matchedCells = new Set();
-        const comboDetails = [];
+        const groups = [];
+        const cells = new Set();
 
         for (let r = 0; r < SIZE; r++) {
-          let matchLen = 1;
-          for (let c = 0; c < SIZE; c++) {
-            const curr = board[r][c];
-            const next = c < SIZE - 1 ? board[r][c + 1] : null;
-
-            if (curr && next && curr === next && !isSpecial(curr)) {
-              matchLen++;
-            } else {
-              if (matchLen >= 3) {
-                const group = [];
-                for (let k = 0; k < matchLen; k++) {
-                  matchedCells.add(`${r},${c - k}`);
-                  group.push({ r, c: c - k });
-                }
-                comboDetails.push({ type: "H", len: matchLen, group });
+          let c = 0;
+          while (c < SIZE) {
+            const v = board[r][c];
+            let e = c + 1;
+            if (isNormal(v)) {
+              while (e < SIZE && board[r][e] === v) e++;
+              if (e - c >= 3) {
+                const ks = [];
+                for (let k = c; k < e; k++) ks.push(key(r, k));
+                groups.push({ dir: "H", cells: ks });
+                ks.forEach((k) => cells.add(k));
               }
-              matchLen = 1;
             }
+            c = e;
           }
         }
 
         for (let c = 0; c < SIZE; c++) {
-          let matchLen = 1;
-          for (let r = 0; r < SIZE; r++) {
-            const curr = board[r][c];
-            const next = r < SIZE - 1 ? board[r + 1][c] : null;
-
-            if (curr && next && curr === next && !isSpecial(curr)) {
-              matchLen++;
-            } else {
-              if (matchLen >= 3) {
-                const group = [];
-                for (let k = 0; k < matchLen; k++) {
-                  matchedCells.add(`${r - k},${c}`);
-                  group.push({ r: r - k, c });
-                }
-                comboDetails.push({ type: "V", len: matchLen, group });
+          let r = 0;
+          while (r < SIZE) {
+            const v = board[r][c];
+            let e = r + 1;
+            if (isNormal(v)) {
+              while (e < SIZE && board[e][c] === v) e++;
+              if (e - r >= 3) {
+                const ks = [];
+                for (let k = r; k < e; k++) ks.push(key(k, c));
+                groups.push({ dir: "V", cells: ks });
+                ks.forEach((k) => cells.add(k));
               }
-              matchLen = 1;
             }
+            r = e;
           }
         }
 
-        const matches = [...matchedCells].map((key) => {
-          const [r, c] = key.split(",").map(Number);
-          return { r, c };
-        });
-
-        return { matches, comboDetails };
+        return { groups, cells };
       }
 
-      async function processColorBomb(r1, c1, r2, c2) {
-        playSound("powerup");
-        const colorBombPos =
-          board[r1][c1] === POWERUPS.COLOR_BOMB
-            ? { r: r1, c: c1 }
-            : { r: r2, c: c2 };
-        const targetColor =
-          board[r1][c1] === POWERUPS.COLOR_BOMB ? board[r2][c2] : board[r1][c1];
+      /* ---------- Güçlendirici etkileri ---------- */
+      function mostCommonColor() {
+        const count = new Map();
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE; c++)
+            if (isNormal(board[r][c]))
+              count.set(board[r][c], (count.get(board[r][c]) || 0) + 1);
+        let top = null;
+        let n = 0;
+        count.forEach((v, k) => {
+          if (v > n) {
+            n = v;
+            top = k;
+          }
+        });
+        return top;
+      }
 
-        board[colorBombPos.r][colorBombPos.c] = null;
+      function addColor(set, color) {
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE; c++)
+            if (board[r][c] === color) set.add(key(r, c));
+      }
 
-        for (let r = 0; r < SIZE; r++) {
-          for (let c = 0; c < SIZE; c++) {
-            if (board[r][c] === targetColor) {
-              board[r][c] = null;
-              score += 20;
+      function addRow(set, r) {
+        for (let i = 0; i < SIZE; i++) set.add(key(r, i));
+      }
+
+      function addCol(set, c) {
+        for (let i = 0; i < SIZE; i++) set.add(key(i, c));
+      }
+
+      function addArea(set, r, c, radius) {
+        for (let i = r - radius; i <= r + radius; i++)
+          for (let j = c - radius; j <= c + radius; j++)
+            if (inBounds(i, j)) set.add(key(i, j));
+      }
+
+      function effectCells(r, c, type) {
+        const set = new Set([key(r, c)]);
+        if (type === SP.H) addRow(set, r);
+        else if (type === SP.V) addCol(set, c);
+        else if (type === SP.W) addArea(set, r, c, 1);
+        else if (type === SP.C) {
+          const color = mostCommonColor();
+          if (color) addColor(set, color);
+        }
+        return set;
+      }
+
+      // Temizlenecek kümedeki güçlendiricileri zincirleme tetikler.
+      function expandSpecials(set) {
+        const queue = [...set];
+        const done = new Set();
+        while (queue.length) {
+          const k = queue.pop();
+          if (done.has(k)) continue;
+          done.add(k);
+          const v = board[rowOf(k)][colOf(k)];
+          if (!isSpecial(v)) continue;
+          for (const nk of effectCells(rowOf(k), colOf(k), v)) {
+            set.add(nk);
+            queue.push(nk);
+          }
+        }
+      }
+
+      // Yer değiştirdikten sonra (board zaten takas edilmiş) güçlendirici etkisini hesaplar.
+      function swapEffect(r1, c1, r2, c2) {
+        const v1 = board[r1][c1];
+        const v2 = board[r2][c2];
+        const set = new Set([key(r1, c1), key(r2, c2)]);
+        const s1 = isSpecial(v1);
+        const s2 = isSpecial(v2);
+
+        if (v1 === SP.C && v2 === SP.C) {
+          for (let r = 0; r < SIZE; r++) addRow(set, r);
+        } else if (v1 === SP.C || v2 === SP.C) {
+          const other = v1 === SP.C ? v2 : v1;
+          const color = isNormal(other) ? other : mostCommonColor();
+          if (color) addColor(set, color);
+          if (isSpecial(other)) {
+            // Seçilen renkteki her şekeri o güçlendiriciye çevirip patlat.
+            [...set].forEach((k) => {
+              if (board[rowOf(k)][colOf(k)] === color) {
+                effectCells(rowOf(k), colOf(k), other).forEach((x) => set.add(x));
+              }
+            });
+          }
+        } else if (s1 && s2) {
+          const wraps = [v1, v2].filter((v) => v === SP.W).length;
+          if (wraps === 2) addArea(set, r2, c2, 2);
+          else if (wraps === 1) {
+            for (let d = -1; d <= 1; d++) {
+              if (r2 + d >= 0 && r2 + d < SIZE) addRow(set, r2 + d);
+              if (c2 + d >= 0 && c2 + d < SIZE) addCol(set, c2 + d);
+            }
+          } else {
+            addRow(set, r2);
+            addCol(set, c2);
+          }
+        } else {
+          // Tek güçlendirici: yeni yerinde patlar.
+          const [sr, sc, sv] = s1 ? [r1, c1, v1] : [r2, c2, v2];
+          effectCells(sr, sc, sv).forEach((x) => set.add(x));
+        }
+
+        // İkinci kez tetiklenmesin diye takas edilen hücreleri boşalt.
+        board[r1][c1] = null;
+        board[r2][c2] = null;
+        // Renk bombası kümesi için board'dan okunması gerektiğinden önce genişlet:
+        return set;
+      }
+
+      /* ---------- Adım oluşturma ---------- */
+      function buildStep(matchData, prefer) {
+        const set = new Set(matchData.cells);
+        const creations = [];
+        const used = new Set();
+        const hs = matchData.groups.filter((g) => g.dir === "H");
+        const vs = matchData.groups.filter((g) => g.dir === "V");
+
+        for (const h of hs) {
+          for (const v of vs) {
+            if (used.has(h) || used.has(v)) continue;
+            const hit = h.cells.find((k) => v.cells.includes(k));
+            if (hit !== undefined) {
+              creations.push({ k: hit, v: SP.W });
+              used.add(h);
+              used.add(v);
             }
           }
         }
 
-        messageEl.textContent = "🔮 RENK BOMBASI PATLADI!";
-        updateScoreDisplay();
+        for (const g of matchData.groups) {
+          if (used.has(g) || g.cells.length < 4) continue;
+          const k =
+            (prefer && g.cells.find((x) => prefer.has(x))) ??
+            g.cells[Math.floor(g.cells.length / 2)];
+          if (g.cells.length >= 5) creations.push({ k, v: SP.C });
+          else creations.push({ k, v: g.dir === "H" ? SP.V : SP.H });
+        }
+
+        expandSpecials(set);
+        return { set, creations };
+      }
+
+      /* ---------- Temizleme ve zincir ---------- */
+      async function clearStep(step, combo) {
+        const { set, creations } = step;
+        const points = set.size * 10 * combo;
+        playSound("match", combo);
+        buzz(15);
+        gain(points);
+
+        if (combo > 1) setMsg(`🔥 ${combo}x KOMBO! (+${points})`);
+        const made = creations.map((c) => c.v);
+        if (made.includes(SP.C)) setMsg("🔮 RENK BOMBASI OLUŞTU!");
+        else if (made.includes(SP.W)) setMsg("💥 PAKET BOMBASI OLUŞTU!");
+        else if (made.length) setMsg("⚡ ÇİZGİLİ ŞEKER OLUŞTU!");
+
+        let first = true;
+        set.forEach((k) => {
+          const el = cellEl(rowOf(k), colOf(k));
+          if (el) el.classList.add("exploding");
+          if (first) {
+            popup(k, `+${points}`);
+            first = false;
+          }
+        });
+
+        await sleep(320);
+        set.forEach((k) => (board[rowOf(k)][colOf(k)] = null));
+        creations.forEach((c) => {
+          board[rowOf(c.k)][colOf(c.k)] = c.v;
+        });
+        if (creations.length) playSound("powerup");
         renderGrid();
-        await sleep(350);
+        await sleep(120);
         await dropAndFill();
       }
 
-      async function processChainMatches(initialMatchData, targetPos = null) {
-        let comboCounter = 1;
-        let matchData = initialMatchData;
-
-        while (matchData.matches.length > 0) {
-          playSound("match", comboCounter);
-
-          let bonusScore = matchData.matches.length * 10 * comboCounter;
-          score += bonusScore;
-          updateScoreDisplay();
-
-          if (comboCounter > 1) {
-            messageEl.textContent = `🔥 ${comboCounter}x KOMBO! (+${bonusScore})`;
-          }
-
-          let createdPowerUp = null;
-          let powerUpPos = targetPos || matchData.matches[0];
-
-          for (const combo of matchData.comboDetails) {
-            if (combo.len >= 5) {
-              createdPowerUp = POWERUPS.COLOR_BOMB;
-              messageEl.textContent = "🔮 RENK BOMBASI OLUŞTU!";
-            } else if (combo.len === 4) {
-              createdPowerUp =
-                combo.type === "H" ? POWERUPS.STRIPED_V : POWERUPS.STRIPED_H;
-              messageEl.textContent = "⚡ ÇİZGİLİ ŞEKER OLUŞTU!";
-            }
-          }
-
-          if (!createdPowerUp && matchData.comboDetails.length >= 2) {
-            createdPowerUp = POWERUPS.WRAPPED;
-            messageEl.textContent = "💥 PAKET BOMBASI OLUŞTU!";
-          }
-
-          const extraClearSet = new Set();
-          matchData.matches.forEach(({ r, c }) => {
-            const val = board[r][c];
-            if (isSpecial(val)) {
-              addPowerUpEffectToSet(r, c, val, extraClearSet);
-            }
-
-            const idx = r * SIZE + c;
-            const el = grid.children[idx];
-            if (el) el.classList.add("exploding");
-          });
-
-          extraClearSet.forEach((key) => {
-            const [r, c] = key.split(",").map(Number);
-            if (!matchData.matches.some((m) => m.r === r && m.c === c)) {
-              matchData.matches.push({ r, c });
-            }
-          });
-
-          await sleep(350);
-
-          matchData.matches.forEach(({ r, c }) => (board[r][c] = null));
-
-          if (createdPowerUp) {
-            board[powerUpPos.r][powerUpPos.c] = createdPowerUp;
-            playSound("powerup");
-          }
-
-          renderGrid();
-          await sleep(200);
-
-          await dropAndFill();
-
-          comboCounter++;
-          targetPos = null;
-          matchData = findMatches();
+      async function cascade(firstStep) {
+        let combo = 1;
+        let step = firstStep;
+        while (step) {
+          await clearStep(step, combo);
+          combo++;
+          const m = findMatches();
+          step = m.cells.size ? buildStep(m, null) : null;
         }
-
-        setTimeout(() => (messageEl.textContent = ""), 1500);
       }
 
       async function dropAndFill() {
+        dropMap = new Map();
         for (let c = 0; c < SIZE; c++) {
-          let emptyR = SIZE - 1;
+          let write = SIZE - 1;
           for (let r = SIZE - 1; r >= 0; r--) {
             if (board[r][c] !== null) {
-              board[emptyR][c] = board[r][c];
-              if (emptyR !== r) board[r][c] = null;
-              emptyR--;
+              if (write !== r) {
+                board[write][c] = board[r][c];
+                board[r][c] = null;
+                dropMap.set(key(write, c), write - r);
+              }
+              write--;
             }
           }
-          for (let r = emptyR; r >= 0; r--) {
+          for (let r = write; r >= 0; r--) {
             board[r][c] = randomIcon();
+            dropMap.set(key(r, c), write + 1);
           }
         }
         renderGrid();
-        await sleep(250);
+        await sleep(420);
       }
 
-      function checkGameStatus() {
-        if (score >= targetScore) {
-          playSound("powerup");
-          messageEl.textContent = "🎉 TEBRİKLER! SEVİYE TAMAMLANDI!";
-          setTimeout(() => {
-            initLevel(currentLevel + 1);
-          }, 1500);
-        } else if (moves <= 0) {
-          playSound("wrong");
-          messageEl.textContent = "☠️ HAMLE BİTTİ! YENİDEN DENEYİN.";
+      /* ---------- Hamle / ipucu ---------- */
+      function findHint() {
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            for (const [dr, dc] of [[0, 1], [1, 0]]) {
+              const r2 = r + dr;
+              const c2 = c + dc;
+              if (!inBounds(r2, c2)) continue;
+              if (isSpecial(board[r][c]) || isSpecial(board[r2][c2])) {
+                return [{ r, c }, { r: r2, c: c2 }];
+              }
+              [board[r][c], board[r2][c2]] = [board[r2][c2], board[r][c]];
+              const ok = findMatches().cells.size > 0;
+              [board[r][c], board[r2][c2]] = [board[r2][c2], board[r][c]];
+              if (ok) return [{ r, c }, { r: r2, c: c2 }];
+            }
+          }
+        }
+        return null;
+      }
+
+      function showHint() {
+        clearHint();
+        if (phase !== "play" || busy) return;
+        const h = findHint();
+        if (!h) return;
+        h.forEach((p) => cellEl(p.r, p.c)?.classList.add("hint"));
+      }
+
+      function clearHint() {
+        clearTimeout(hintTimer);
+        gridEl.querySelectorAll(".hint").forEach((el) => el.classList.remove("hint"));
+      }
+
+      function armHint() {
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(showHint, HINT_DELAY);
+      }
+
+      async function reshuffle() {
+        setMsg("🔀 Hamle kalmadı, tahta karıştırılıyor!", 1800);
+        wrapEl.classList.add("shake");
+        await sleep(300);
+        wrapEl.classList.remove("shake");
+        const flat = board.flat();
+        let tries = 0;
+        do {
+          for (let i = flat.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [flat[i], flat[j]] = [flat[j], flat[i]];
+          }
+          board = Array.from({ length: SIZE }, (_, r) => flat.slice(r * SIZE, r * SIZE + SIZE));
+          tries++;
+        } while ((findMatches().cells.size > 0 || !findHint()) && tries < 200);
+        if (findMatches().cells.size > 0 || !findHint()) generateBoard();
+        renderGrid();
+        await sleep(300);
+      }
+
+      /* ---------- Hamle akışı ---------- */
+      async function attemptSwap(r1, c1, r2, c2) {
+        busy = true;
+        clearHint();
+        setSelected(null);
+        try {
+          const v1 = board[r1][c1];
+          const v2 = board[r2][c2];
+          board[r1][c1] = v2;
+          board[r2][c2] = v1;
+          renderGrid();
+          await sleep(220);
+
+          let step = null;
+          if (isSpecial(v1) || isSpecial(v2)) {
+            playSound("powerup");
+            const set = swapEffect(r1, c1, r2, c2);
+            // swapEffect, renk bombası için board'u okuyup sonra hücreleri boşalttı;
+            // zincirleme güçlendiriciler için kalan board üzerinde genişlet.
+            expandSpecials(set);
+            step = { set, creations: [] };
+            moves--;
+          } else {
+            const m = findMatches();
+            if (m.cells.size === 0) {
+              playSound("wrong");
+              setMsg("⚠️ Eşleşme Yok!", 1000);
+              wrapEl.classList.add("shake");
+              await sleep(250);
+              wrapEl.classList.remove("shake");
+              board[r1][c1] = v1;
+              board[r2][c2] = v2;
+              renderGrid();
+              armHint();
+              return;
+            }
+            moves--;
+            step = buildStep(m, new Set([key(r1, c1), key(r2, c2)]));
+          }
+
+          updateHud();
+          await cascade(step);
+          await settle();
+        } finally {
+          busy = false;
         }
       }
 
-      function sleep(ms) {
-        return new Promise((resolve) => setTimeout(resolve, ms));
+      async function settle() {
+        if (levelScore >= cfg.target) return win();
+        if (moves <= 0) return lose();
+        if (!findHint()) await reshuffle();
+        armHint();
       }
 
-      restartGame();
+      /* ---------- Seviye akışı ---------- */
+      function showOverlay(html) {
+        cardEl.innerHTML = html;
+        overlayEl.classList.add("show");
+      }
+
+      function hideOverlay() {
+        overlayEl.classList.remove("show");
+      }
+
+      function showStart() {
+        phase = "start";
+        showOverlay(`
+          <h2>🍬 Yonci Crush Pro</h2>
+          <p>Yan yana iki şekeri değiştir, 3 veya daha fazlasını eşleştir.<br>Hamlen bitmeden hedef skora ulaş!</p>
+          <div class="legend">
+            <span>↔️ ↕️ 4'lü eşleşme: satır/sütun siler</span>
+            <span>💥 L / T şekli: 3×3 patlar</span>
+            <span>🔮 5'li eşleşme: bir rengi siler</span>
+            <span>✨ İki güçlendiriciyi birleştir!</span>
+          </div>
+          <button class="btn" id="btn-play">▶ Oyna</button>`);
+        $("btn-play").onclick = () => {
+          unlockAudio();
+          startGame(0);
+        };
+      }
+
+      function startLevel(l, keepScore = true) {
+        level = l;
+        cfg = levelConfig(l);
+        moves = cfg.moves;
+        if (!keepScore) score = 0;
+        levelScore = 0;
+        phase = "play";
+        selected = null;
+        drag = null;
+        clearHint();
+        generateBoard();
+        renderGrid();
+        updateHud();
+        hideOverlay();
+        setMsg(`Seviye ${l + 1}: ${cfg.moves} hamlede ${cfg.target} puan!`, 2200);
+        armHint();
+      }
+
+      function startGame(l) {
+        score = 0;
+        busy = false;
+        startLevel(l, false);
+      }
+
+      function win() {
+        phase = "won";
+        playSound("win");
+        buzz(80);
+        const ratio = moves / cfg.moves;
+        const stars = ratio >= 0.35 ? 3 : ratio >= 0.15 ? 2 : 1;
+        const bonus = moves * 20;
+        if (bonus) gain(bonus);
+        const starHtml = [1, 2, 3]
+          .map((i) => `<span class="${i <= stars ? "" : "off"}">⭐</span>`)
+          .join("");
+        showOverlay(`
+          <h2>🎉 Seviye ${level + 1} Tamam!</h2>
+          <div class="stars">${starHtml}</div>
+          <p>Kalan hamle bonusu: +${bonus}<br>Toplam skor: ${score}</p>
+          <button class="btn" id="btn-next">Sonraki Seviye ➜</button>`);
+        $("btn-next").onclick = () => startLevel(level + 1);
+      }
+
+      function lose() {
+        phase = "lost";
+        playSound("lose");
+        showOverlay(`
+          <h2>☠️ Hamle Bitti</h2>
+          <p>Hedefe ${cfg.target - levelScore} puan kaldı.<br>Rekor: ${best}</p>
+          <button class="btn" id="btn-retry">🔁 Tekrar Dene</button>`);
+        $("btn-retry").onclick = () => {
+          score -= levelScore;
+          startLevel(level);
+        };
+      }
+
+      /* ---------- Girdi ---------- */
+      gridEl.addEventListener("pointerdown", (e) => {
+        const cell = e.target.closest(".cell");
+        if (!cell || phase !== "play" || busy) return;
+        unlockAudio();
+        clearHint();
+        armHint();
+        const r = +cell.dataset.r;
+        const c = +cell.dataset.c;
+
+        if (selected && Math.abs(selected.r - r) + Math.abs(selected.c - c) === 1) {
+          const s = selected;
+          drag = null;
+          attemptSwap(s.r, s.c, r, c);
+          return;
+        }
+
+        const wasSelected = !!selected && selected.r === r && selected.c === c;
+        drag = { r, c, x: e.clientX, y: e.clientY, wasSelected };
+        if (!wasSelected) setSelected({ r, c });
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!drag || busy || phase !== "play") return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+        const d = drag;
+        drag = null;
+        let tr = d.r;
+        let tc = d.c;
+        if (Math.abs(dx) > Math.abs(dy)) tc += dx > 0 ? 1 : -1;
+        else tr += dy > 0 ? 1 : -1;
+        if (inBounds(tr, tc)) attemptSwap(d.r, d.c, tr, tc);
+        else setSelected(null);
+      });
+
+      const endDrag = () => {
+        if (drag && drag.wasSelected) setSelected(null);
+        drag = null;
+      };
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      $("btn-hint").onclick = () => {
+        unlockAudio();
+        showHint();
+      };
+
+      $("btn-sound").onclick = () => {
+        soundOn = !soundOn;
+        $("btn-sound").textContent = soundOn ? "🔊 Ses" : "🔇 Sessiz";
+        if (soundOn) unlockAudio();
+      };
+
+      $("btn-restart").onclick = () => {
+        if (busy) return;
+        unlockAudio();
+        startGame(0);
+      };
+
+      /* ---------- Başlangıç ---------- */
+      cfg = levelConfig(0);
+      generateBoard();
+      renderGrid();
+      moves = cfg.moves;
+      updateHud();
+      showStart();
     </script>
   </body>
 </html>
